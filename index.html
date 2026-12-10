@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas 3 Komputer Grafik - Ruangan Kelas 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div id="ui-panel">
+    <h2>Ruangan Kelas 3D</h2>
+    <p class="hint">Klik objek di layar atau pilih di menu. Drag mouse untuk memutar, scroll untuk zoom.</p>
+
+  
+    <div class="control-group">
+      <h3>Kamera & Proyeksi</h3>
+      <div class="btn-row">
+        <button id="btn-cam-front">Tampak Depan</button>
+        <button id="btn-cam-top">Tampak Atas</button>
+        <button id="btn-cam-reset">Reset</button>
+      </div>
+    </div>
+
+   
+    <div class="control-group">
+      <h3>Pencahayaan Kelas</h3>
+      <button id="btn-day-night" class="full-btn">Mode: Siang </button>
+      <label>Intensitas Cahaya: <span id="val-intensity">1.5</span>
+        <input type="range" id="light-intensity" min="0" max="3" step="0.1" value="1.5" />
+      </label>
+      <label>Warna Cahaya:
+        <input type="color" id="light-color" value="#ffffff" />
+      </label>
+    </div>
+
+ 
+    <div class="control-group">
+      <h3>Transformasi Benda</h3>
+      <label>Pilih Benda Kelas:
+        <select id="object-select">
+          <option value="PapanTulis">1. Papan Tulis (Whiteboard)</option>
+          <option value="MejaDosen">2. Meja Dosen</option>
+          <option value="KursiDosen">3. Kursi Dosen</option>
+          <option value="MejaMahasiswa">4. Meja Mahasiswa</option>
+          <option value="KursiMahasiswa">5. Kursi Mahasiswa</option>
+          <option value="LemariBuku">6. Lemari Buku / Arsip</option>
+          <option value="BingkaiFoto">7. Bingkai Foto Kelompok</option>
+        </select>
+      </label>
+
+      <label>Posisi X: <span id="val-pos-x">0</span>
+        <input type="range" id="pos-x" min="-5" max="5" step="0.1" value="0" />
+      </label>
+      <label>Posisi Y: <span id="val-pos-y">0</span>
+        <input type="range" id="pos-y" min="0" max="3" step="0.1" value="0" />
+      </label>
+      <label>Posisi Z: <span id="val-pos-z">0</span>
+        <input type="range" id="pos-z" min="-5" max="5" step="0.1" value="0" />
+      </label>
+
+      <label>Rotasi Y (°): <span id="val-rot-y">0</span>
+        <input type="range" id="rot-y" min="0" max="360" step="1" value="0" />
+      </label>
+
+      <label>Skala: <span id="val-scale">1.0</span>
+        <input type="range" id="obj-scale" min="0.5" max="2" step="0.1" value="1" />
+      </label>
+
+      <div class="btn-row">
+        <button id="btn-rotate-step">Putar +45°</button>
+        <button id="btn-reset-obj">Reset Benda</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="webgl-canvas"></canvas>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
