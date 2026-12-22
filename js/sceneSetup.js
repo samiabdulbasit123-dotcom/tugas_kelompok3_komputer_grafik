@@ -39,5 +39,5 @@ export function createEnvironment(scene) {
   
 
 
-  return frameGroup;
+  return null;
 }
