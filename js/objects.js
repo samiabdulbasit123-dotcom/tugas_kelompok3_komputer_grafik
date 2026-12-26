@@ -37,7 +37,52 @@ export function createObjects(scene, frameGroup) {
   const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.7 });
   const metalLegMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5 });
 
-  // 1. Papan Tulis (Whiteboard)
+  function buildMejaMahasiswaUnit() {
+    const unit = new THREE.Group();
+    const topMejaMhs = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.1, 1.0), woodMat);
+    topMejaMhs.position.y = 0.95;
+    unit.add(topMejaMhs);
+
+    const kolongMeja = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.06, 0.8), darkWoodMat);
+    kolongMeja.position.y = 0.72;
+    unit.add(kolongMeja);
+
+    [
+      [-1.0, 0.475, -0.42],
+      [1.0, 0.475, -0.42],
+      [-1.0, 0.475, 0.42],
+      [1.0, 0.475, 0.42],
+    ].forEach(([lx, ly, lz]) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.95, 0.08), metalLegMat);
+      leg.position.set(lx, ly, lz);
+      unit.add(leg);
+    });
+    return unit;
+  }
+
+  function buildKursiMahasiswaUnit() {
+    const unit = new THREE.Group();
+    const dudukanMhs = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.08, 0.75), woodMat);
+    dudukanMhs.position.y = 0.55;
+    unit.add(dudukanMhs);
+
+    const sandaranMhs = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.65, 0.08), woodMat);
+    sandaranMhs.position.set(0, 0.88, 0.34);
+    unit.add(sandaranMhs);
+
+    [
+      [-0.3, 0.275, -0.3],
+      [0.3, 0.275, -0.3],
+      [-0.3, 0.275, 0.3],
+      [0.3, 0.275, 0.3],
+    ].forEach(([lx, ly, lz]) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.55, 0.07), metalLegMat);
+      leg.position.set(lx, ly, lz);
+      unit.add(leg);
+    });
+    return unit;
+  }
+
   const papanTulis = new THREE.Group();
   const framePapan = new THREE.Mesh(
     new THREE.BoxGeometry(4.6, 2.1, 0.1),
@@ -61,7 +106,6 @@ export function createObjects(scene, frameGroup) {
   papanTulis.add(tatakanSpidol);
   registerObject('PapanTulis', papanTulis, -0.5, 0, -6.82);
 
-  // 2. Meja Dosen
   const mejaDosen = new THREE.Group();
   const topMejaDosen = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.12, 1.2), darkWoodMat);
   topMejaDosen.position.y = 1.05;
@@ -83,7 +127,6 @@ export function createObjects(scene, frameGroup) {
   });
   registerObject('MejaDosen', mejaDosen, -2.5, 0, -4.3);
 
-  // 3. Kursi Dosen
   const kursiDosen = new THREE.Group();
   const cushionMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
   const dudukanDosen = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.12, 0.85), cushionMat);
@@ -103,51 +146,30 @@ export function createObjects(scene, frameGroup) {
   kursiDosen.add(kakiKursi);
   registerObject('KursiDosen', kursiDosen, -2.5, 0, -5.2);
 
-  // 4. Meja Mahasiswa
-  const mejaMhs = new THREE.Group();
-  const topMejaMhs = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.1, 1.0), woodMat);
-  topMejaMhs.position.y = 0.95;
-  mejaMhs.add(topMejaMhs);
-
-  const kolongMeja = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.06, 0.8), darkWoodMat);
-  kolongMeja.position.y = 0.72;
-  mejaMhs.add(kolongMeja);
-
-  [
-    [-1.0, 0.475, -0.42],
-    [1.0, 0.475, -0.42],
-    [-1.0, 0.475, 0.42],
-    [1.0, 0.475, 0.42],
-  ].forEach(([lx, ly, lz]) => {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.95, 0.08), metalLegMat);
-    leg.position.set(lx, ly, lz);
-    mejaMhs.add(leg);
+  const mejaMhsGroup = new THREE.Group();
+  const studentCoords = [
+    [-1.4, -1.2],
+    [2.1, -1.2],
+    [-1.4, 2.0],
+    [2.1, 2.0],
+  ];
+  studentCoords.forEach(([x, z]) => {
+    const unit = buildMejaMahasiswaUnit();
+    unit.position.set(x, 0, z);
+    mejaMhsGroup.add(unit);
   });
-  registerObject('MejaMahasiswa', mejaMhs, 0.5, 0, 0.5);
+  registerObject('MejaMahasiswa', mejaMhsGroup, 0, 0, 0);
 
-  // 5. Kursi Mahasiswa
-  const kursiMhs = new THREE.Group();
-  const dudukanMhs = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.08, 0.75), woodMat);
-  dudukanMhs.position.y = 0.55;
-  kursiMhs.add(dudukanMhs);
-
-  const sandaranMhs = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.65, 0.08), woodMat);
-  sandaranMhs.position.set(0, 0.88, 0.34);
-  kursiMhs.add(sandaranMhs);
-
-  [
-    [-0.3, 0.275, -0.3],
-    [0.3, 0.275, -0.3],
-    [-0.3, 0.275, 0.3],
-    [0.3, 0.275, 0.3],
-  ].forEach(([lx, ly, lz]) => {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.55, 0.07), metalLegMat);
-    leg.position.set(lx, ly, lz);
-    kursiMhs.add(leg);
+  const kursiMhsGroup = new THREE.Group();
+  studentCoords.forEach(([x, z]) => {
+    [-0.55, 0.55].forEach((offsetX) => {
+      const unit = buildKursiMahasiswaUnit();
+      unit.position.set(x + offsetX, 0, z + 0.95);
+      kursiMhsGroup.add(unit);
+    });
   });
-  registerObject('KursiMahasiswa', kursiMhs, 0.5, 0, 1.5);
+  registerObject('KursiMahasiswa', kursiMhsGroup, 0, 0, 0);
 
-  // 6. Lemari Buku / Arsip Kelas
   const lemariBuku = new THREE.Group();
   const bodyLemari = new THREE.Mesh(
     new THREE.BoxGeometry(1.5, 2.8, 0.85),
